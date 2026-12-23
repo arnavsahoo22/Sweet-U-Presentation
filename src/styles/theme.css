@@ -1,0 +1,41 @@
+/* Design system. Values come from the approved handoff; changing one changes every slide. */
+
+@font-face { font-family: 'Playfair Display'; font-weight: 500; font-display: block; src: url('../../assets/fonts/playfair-display-500.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 600; font-display: block; src: url('../../assets/fonts/playfair-display-600.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 500; font-display: block; src: url('../../assets/fonts/montserrat-500.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: block; src: url('../../assets/fonts/montserrat-600.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: block; src: url('../../assets/fonts/montserrat-700.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-display: block; src: url('../../assets/fonts/jetbrains-mono-500.woff2') format('woff2'); }
+/* The four tree characters the standard web version of JetBrains Mono leaves out (S10.4). */
+@font-face { font-family: 'Tree Glyphs'; font-weight: 500; font-display: block; src: url('../../assets/fonts/tree-glyphs-500.woff2') format('woff2'); }
+
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: Montserrat, 'Helvetica Neue', Arial, sans-serif;
+  --font-code: 'JetBrains Mono', Menlo, Consolas, monospace;
+  --font-tree: 'JetBrains Mono', 'Tree Glyphs', Menlo, Consolas, monospace;
+
+  --ivory: #FAF7F2;
+  --surface: #FFFEFC;
+  --text-muted: #6B5A66;
+
+  /* Plum is always the customer, amber is always the business. */
+  --plum: #5A2541;
+  --customer: #78506F;
+  --customer-line: #BD8FAF;
+  --customer-tint: #EADDE8;
+  --business: #C79A63;
+  --business-text: #85592A;
+
+  --charcoal: #2B2230;
+  --charcoal-header: #231B28;
+  --charcoal-border: #6B5670;
+  --charcoal-line: #4B3E52;
+
+  --rejected: #A8443F;
+  --rejected-on-dark: #EFA39A;
+  --accepted: #3E7653;
+
+  /* Bars beside the slide on screens that are not 16:9. */
+  --letterbox: var(--ivory);
+}

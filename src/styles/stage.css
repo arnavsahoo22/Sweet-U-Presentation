@@ -1,0 +1,59 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--letterbox);
+}
+
+body.cursor-hidden, body.cursor-hidden * { cursor: none !important; }
+
+#viewport {
+  position: fixed;
+  inset: 0 0 var(--panel-height, 0px) 0;
+  overflow: hidden;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background-color: var(--ivory);
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  user-select: none;
+  pointer-events: none;
+}
+
+.layer { position: absolute; inset: 0; }
+.layer[hidden] { display: none; }
+
+/* A supplied recording replaces the placeholder drawing, never the window around it. */
+.has-recording [data-id$='-video-glyph'],
+.has-recording [data-id$='-video-label'],
+.has-recording [data-id$='-video-note'] { visibility: hidden; }
+
+.recording {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+/* Used only while measuring a target state. */
+.measuring { visibility: hidden !important; }
+
+.boot-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 10%;
+  font: 500 24px/1.5 var(--font-body);
+  color: var(--plum);
+}
