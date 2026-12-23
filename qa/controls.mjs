@@ -141,6 +141,18 @@ const suites = {
     expect('End goes to the ending', await state(page) === 'S12.2');
     await press('Home');
     expect('Home returns to the opening', await state(page) === 'S1.1');
+    for (const [from, mid] of [['S9.2', false], ['S4.3', true]]) {
+      await page.evaluate((s) => window.sweetu.controller.goTo(s), from);
+      await page.waitForTimeout(220);
+      if (mid) {
+        await page.keyboard.press('ArrowRight');
+        await page.waitForTimeout(300);
+        expect('a transition is running when R is pressed', await page.evaluate(() => window.sweetu.controller.animating));
+      }
+      await page.keyboard.press('r');
+      expect(`R restarts from ${from}${mid ? ' mid-animation' : ''}`,
+        await state(page) === 'S1.1' && !(await page.evaluate(() => window.sweetu.controller.animating)));
+    }
 
     const visible = (selector) => page.evaluate((s) => !document.querySelector(s).hidden, selector);
     expect('tools are hidden at first', !(await visible('#navigator')) && !(await visible('#rehearsal')));
@@ -193,7 +205,7 @@ const suites = {
       const label = document.querySelector('[data-slide="5"] [data-id="customer-video-label"]');
       return getComputedStyle(label).visibility === 'visible' && !document.querySelector('.recording');
     }));
-    for (const key of ['p', 'r']) await page.keyboard.press(key);
+    for (const key of ['p', 'v']) await page.keyboard.press(key);
     await idle(page);
     expect('P and R are harmless', await state(page) === 'S5.1');
     await page.evaluate(() => window.sweetu.controller.goTo('S6.1'));
@@ -232,11 +244,11 @@ const suites = {
     await page.waitForTimeout(900);
     v = await video(5);
     expect('it holds its last frame and waits for the presenter', atEnd(v) && await state(page) === 'S5.2');
-    await press('r');
+    await press('v');
     await until('S5.1');
     await page.waitForTimeout(300);
     v = await video(5);
-    expect('R replays from the start', !v.paused && v.time < 1.2, v.time);
+    expect('V replays from the start', !v.paused && v.time < 1.2, v.time);
     await press('ArrowRight');
     await page.waitForTimeout(200);
     expect('Next while playing goes to the last frame only', await state(page) === 'S5.2' && atEnd(await video(5)), await state(page));

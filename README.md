@@ -9,7 +9,7 @@ An animated presentation that runs in a browser, offline. It has 12 slides and 4
 1. Copy the whole `dist` folder to the competition laptop. A USB drive works too.
 2. Double-click `Start Presentation`. It opens full screen in Chrome, or in Edge if Chrome is missing.
 3. If that is blocked, double-click `index.html` and press **F**. This is also the way to start on a Mac.
-4. Press **Home** once before the judges arrive to be sure you are at the beginning.
+4. Press **R** once before the judges arrive to be sure you are at the beginning.
 
 If the browser closes or reloads during the presentation, open `index.html` again. A reload resumes where you were; to jump back after reopening, press **G** and pick the slide.
 
@@ -21,8 +21,9 @@ If the browser closes or reloads during the presentation, open `index.html` agai
 | Left, Page Up | Back |
 | F, or F5 | Full screen (F5 is the start button on most clickers) |
 | P | Pause or play the recording |
-| R | Replay the recording |
-| Home / End | First / last state |
+| V | Replay the recording |
+| R, or Home | Restart from the beginning |
+| End | Last state |
 | G | Overview of every slide and state; click one to jump |
 | T | Rehearsal mode |
 | C | Pause the rehearsal clock |
@@ -39,7 +40,7 @@ What to expect while presenting:
 
 ## Rehearsal mode
 
-Press **T**. A bar appears under the slide with the current slide and state, the next cue, the elapsed time against the target, and the time spent on this slide. The clock keeps running when the bar is hidden. **C** pauses it and **Home** resets it.
+Press **T**. A bar appears under the slide with the current slide and state, the next cue, the elapsed time against the target, and the time spent on this slide. The clock keeps running when the bar is hidden. **C** pauses it and **R** restarts both the slides and the clock.
 
 The bar is for practice. **Turn it off with T before presenting.**
 
