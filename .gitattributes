@@ -1,4 +1,5 @@
-* text=auto
+# The same line endings everywhere, so that a build gives identical files on every computer.
+* text=auto eol=lf
 # Windows only runs batch files reliably with Windows line endings.
 *.bat text eol=crlf
 # The approved design files stay byte for byte as delivered.
