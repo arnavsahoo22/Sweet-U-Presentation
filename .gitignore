@@ -1,0 +1,21 @@
+# Original delivery archives (large; keep locally)
+/*.zip
+
+# Full-resolution PNG export (150 MB). The handoff's own reference JPGs are kept.
+design-reference/png-export/
+
+# Dependencies
+node_modules/
+
+# Visual comparison output
+/qa-output/
+*.diff.png
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+
+# Development server output
+.dev/

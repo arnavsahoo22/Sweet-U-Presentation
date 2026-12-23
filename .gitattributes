@@ -1,0 +1,5 @@
+* text=auto
+# Windows only runs batch files reliably with Windows line endings.
+*.bat text eol=crlf
+# The approved design files stay byte for byte as delivered.
+design-reference/** -text
